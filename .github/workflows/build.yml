@@ -1,3 +1,5 @@
+name: Build
+
 on:
   push:
   workflow_dispatch:
@@ -5,15 +7,16 @@ on:
 jobs:
   build:
     runs-on: macos-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
 
       - name: Install tools
-        run: brew install ldid make dpkg
+        run: brew install ldid dpkg make
 
       - name: Install Theos
         run: |
-          git clone --recursive https://github.com/theos/theos.git "$HOME/theos"
+          git clone --depth=1 --recursive https://github.com/theos/theos.git "$HOME/theos"
           rm -rf "$HOME/theos/sdks"
           git clone --depth=1 https://github.com/theos/sdks.git "$HOME/theos/sdks"
 
@@ -27,3 +30,5 @@ jobs:
         with:
           name: CC11Grid-deb
           path: packages/*.deb
+          if-no-files-found: error
+          
