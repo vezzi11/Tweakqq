@@ -1,0 +1,9 @@
+Package: com.example.cc11grid
+Name: CC11Grid
+Version: 0.0.1
+Architecture: iphoneos-arm64
+Description: Control Center grid layout like iOS 11
+Maintainer: you
+Author: you
+Section: Tweaks
+Depends: mobilesubstrate, firmware (>= 16.0)
